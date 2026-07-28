@@ -1,0 +1,195 @@
+{
+  "name": "n8n Basics",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ... now let's schedule it ⏰\n\n1. Double-click “Schedule” to set when it runs\n\n2. Connect your Gmail and set the recepient\n\n3. To test, click “Execute workflow” on \nthe \"Schedule\" node",
+        "height": 208,
+        "width": 1072,
+        "color": 7
+      },
+      "id": "c5bb8953-7aea-4f25-b135-7a3b2926bbff",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        800,
+        832
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 208,
+        "width": 230,
+        "color": 3
+      },
+      "id": "62fba6ce-1056-4ec5-ad73-a12774d1de4f",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1856,
+        832
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "e710bd71-fa0a-473a-84da-e5b9fd2cdb0b",
+      "name": "Schedule me here",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        1232,
+        864
+      ],
+      "notesInFlow": true,
+      "typeVersion": 1.2,
+      "notes": "Double-click to set!"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fa43a283-e401-46e3-bf3c-9cc7fb7dae2f",
+              "name": "quote",
+              "type": "string",
+              "value": "={{ $json.q }}"
+            },
+            {
+              "id": "c16964d2-b6a6-40d4-a4d2-bef0760d0d26",
+              "name": "author",
+              "type": "string",
+              "value": "={{ $json.a }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1e93c241-8d49-4da9-aee2-ba69dc5ff75b",
+      "name": "Results",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1696,
+        864
+      ],
+      "notesInFlow": true,
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "url": "https://zenquotes.io/api/random",
+        "options": {}
+      },
+      "id": "83791f40-1ab3-4f9c-91fa-5a3bc86c3612",
+      "name": "Get quote",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1456,
+        864
+      ],
+      "notesInFlow": true,
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "sendTo": "xxx@hotmail.com",
+        "subject": "Daily quote",
+        "emailType": "text",
+        "message": "=Hey,\n\nHere's a quote by {{ $json.author }}:\n\n\"{{ $json.quote }}\"",
+        "options": {}
+      },
+      "id": "c69be1a2-f43f-4e3f-8e6d-7bb4ae4d1e80",
+      "name": "Connect your Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        1920,
+        864
+      ],
+      "webhookId": "83a06a0c-4824-44ea-b593-18917e1b3fe4",
+      "notesInFlow": true,
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "aRxs2kmYn4o7hMkz",
+          "name": "Gmail account"
+        }
+      },
+      "notes": "Double-click here to connect!"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 208,
+        "width": 198,
+        "color": 3
+      },
+      "id": "974aac58-651c-4aae-9069-e72b31e525a8",
+      "name": "Sticky Note15",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1184,
+        832
+      ],
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Results": {
+      "main": [
+        [
+          {
+            "node": "Connect your Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get quote": {
+      "main": [
+        [
+          {
+            "node": "Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule me here": {
+      "main": [
+        [
+          {
+            "node": "Get quote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "029be5bd-4505-4a26-aaf9-429d9fe59f6a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e5f7550a832a6a4cf58d6672c6992a9ad8be4f9679b57a6400fe6a624268b0b6"
+  },
+  "nodeGroups": [],
+  "id": "UYvQrRfie8S1JH8m",
+  "tags": []
+}
